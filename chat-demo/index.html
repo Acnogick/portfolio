@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulse Chat · Realtime chat demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4f3fb;--panel:#fff;--ink:#17152b;--muted:#77748f;--line:#e8e6f3;--brand:#6d5efc;--brand2:#f0607a;--me:#6d5efc;--them:#f1f0f8;--ok:#16a36a;--warn:#e08a00;--bad:#e5484d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 32px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+  .logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center}
+  .logo i::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+  .badge{font-size:12px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:99px}
+  .sub{color:var(--muted);font-size:14px;padding:0 32px 18px;max-width:900px;line-height:1.5}
+  .tabs{display:none;gap:6px;padding:0 16px 12px}
+  .tabs button{flex:1;border:1px solid var(--line);background:#fff;padding:10px;border-radius:12px;font:600 14px Inter,sans-serif;color:var(--muted)}
+  .tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 320px;gap:20px;padding:0 32px 32px;align-items:start}
+  .pane{background:var(--panel);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;height:min(720px,calc(100vh - 150px));min-height:520px;overflow:hidden;box-shadow:0 10px 30px rgba(40,30,120,.06)}
+  .top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;aspect-ratio:1}
+  .who{flex:1;min-width:0}
+  .who b{display:block;font-size:15px}
+  .who small{color:var(--muted);font-size:12px}
+  .conn{font-size:11px;font-weight:600;padding:5px 9px;border-radius:99px;white-space:nowrap}
+  .conn.online{background:#e3f7ee;color:var(--ok)}
+  .conn.offline{background:#fde8e8;color:var(--bad)}
+  .conn.reconnecting{background:#fff3df;color:var(--warn)}
+  .msgs{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:4px;scroll-behavior:auto}
+  .loader{display:none;text-align:center;font-size:12px;color:var(--muted);padding:6px}
+  .loader.show{display:block}
+  .day{align-self:center;font-size:11px;color:var(--muted);background:var(--bg);padding:4px 10px;border-radius:99px;margin:10px 0 6px}
+  .row{display:flex}
+  .row.me{justify-content:flex-end}
+  .bubble{max-width:78%;padding:9px 12px 6px;border-radius:18px;font-size:14px;line-height:1.4;word-wrap:break-word;overflow-wrap:anywhere}
+  .me .bubble{background:var(--me);color:#fff;border-bottom-right-radius:6px}
+  .them .bubble{background:var(--them);border-bottom-left-radius:6px}
+  .bubble.photo{padding:4px 4px 6px}
+  .bubble img{display:block;max-width:220px;width:100%;border-radius:14px}
+  .meta{font-size:10.5px;opacity:.7;text-align:right;margin-top:2px;display:flex;justify-content:flex-end;gap:4px;align-items:center}
+  .bubble.photo .meta{padding-right:6px}
+  .tick{font-size:11px;letter-spacing:-3px;padding-right:3px}
+  .tick.read{color:#9ff0ff;opacity:1}
+  .tick.clock{letter-spacing:0}
+  .voice{min-width:210px}
+  .voice audio{width:100%;height:34px}
+  .wave{display:flex;align-items:center;gap:3px;height:30px}
+  .wave b{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:10px;margin-right:4px}
+  .them .wave b{background:#dcd9ee}
+  .wave i{width:3px;border-radius:2px;background:currentColor;opacity:.6}
+  .wave i:nth-child(3n){height:18px}.wave i:nth-child(3n+1){height:10px}.wave i:nth-child(3n+2){height:24px}
+  .voice small{font-size:11px;opacity:.75}
+  .voice p{font-size:12.5px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.25);font-style:italic;opacity:.9}
+  .them .voice p{border-color:#dcd9ee}
+  .typing{height:0;overflow:hidden;font-size:12px;color:var(--muted);padding:0 18px;transition:height .2s}
+  .typing.show{height:22px}
+  .typing span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--muted);margin-right:2px;animation:b 1s infinite}
+  .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-3px);opacity:1}}
+  form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line);align-items:center}
+  .icon{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
+  .icon svg{width:19px;height:19px}
+  .icon.rec{background:var(--bad);color:#fff;animation:p 1s infinite}
+  @keyframes p{50%{box-shadow:0 0 0 6px rgba(229,72,77,.2)}}
+  label.icon input{display:none}
+  .compose{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:11px 16px;font:15px Inter,sans-serif;outline:none}
+  .compose:focus{border-color:var(--brand)}
+  .send{background:var(--brand);color:#fff}
+  .net-toggle{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;font:600 11px Inter,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .lab{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;position:sticky;top:16px}
+  .lab h3{font-size:15px;margin-bottom:4px}
+  .lab p.h{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:14px}
+  .ctl{margin-bottom:14px;font-size:13px}
+  .ctl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+  .ctl input[type=range]{width:100%;accent-color:var(--brand)}
+  .chk{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500}
+  .chk input{accent-color:var(--brand);width:16px;height:16px}
+  .lab ul{font-size:12.5px;color:var(--muted);line-height:1.5;padding-left:16px;margin:4px 0 14px}
+  #log{height:220px;overflow-y:auto;font:11.5px ui-monospace,Menlo,monospace;background:#16142a;color:#cfcbe9;border-radius:12px;padding:10px}
+  .log-row{padding:2px 0}
+  .log-row span{color:#7d78a8;margin-right:6px}
+  .log-row.ok{color:#7ee2b0}.log-row.warn{color:#ffc46b}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:0 0 26px}
+  @media (max-width:1100px){.stage{grid-template-columns:1fr 1fr}.lab{grid-column:1/-1;position:static}}
+  @media (max-width:760px){
+    header{padding:12px 16px}.sub{display:none}.badge{font-size:11px;padding:5px 9px}.tabs{display:flex;padding:0 12px 10px}
+    .stage{grid-template-columns:1fr;padding:0 12px 20px;gap:12px}
+    .pane{height:calc(100svh - 150px);min-height:420px}
+    body:not([data-tab]) #pane-maya,body:not([data-tab]) .lab,
+    body[data-tab=alex] #pane-maya,body[data-tab=alex] .lab,
+    body[data-tab=maya] #pane-alex,body[data-tab=maya] .lab,
+    body[data-tab=lab] .pane{display:none}
+    .compose{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i>Pulse Chat</div>
+  <span class="badge">Demo project · simulated backend</span>
+</header>
+<p class="sub">Two chat clients in one page, connected to an in-browser mock server. Send messages, photos and voice notes, then drop a connection in the Network lab to see the outbox, reconnect with backoff and resync in action.</p>
+<div class="tabs"><button data-tab="alex" class="active">Alex</button><button data-tab="maya">Maya</button><button data-tab="lab">Network lab</button></div>
+
+<main class="stage">
+  <section class="pane" id="pane-alex">
+    <div class="top">
+      <div class="av" style="background:#f0607a">M</div>
+      <div class="who"><b>Maya</b><small>Signed in as Alex</small></div>
+      <span class="conn reconnecting">Connecting…</span>
+      <button class="net-toggle" data-on="1">Drop connection</button>
+    </div>
+    <div class="loader">Loading earlier messages…</div>
+    <div class="msgs"></div>
+    <div class="typing"><span></span><span></span><span></span> Maya is typing</div>
+    <form>
+      <label class="icon" title="Send photo"><input class="photo-in" type="file" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></label>
+      <input class="compose" placeholder="Message Maya" autocomplete="off">
+      <button type="button" class="icon mic" title="Voice note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
+      <button class="icon send" title="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+    </form>
+  </section>
+
+  <section class="pane" id="pane-maya">
+    <div class="top">
+      <div class="av" style="background:#6d5efc">A</div>
+      <div class="who"><b>Alex</b><small>Signed in as Maya</small></div>
+      <span class="conn reconnecting">Connecting…</span>
+      <button class="net-toggle" data-on="1">Drop connection</button>
+    </div>
+    <div class="loader">Loading earlier messages…</div>
+    <div class="msgs"></div>
+    <div class="typing"><span></span><span></span><span></span> Alex is typing</div>
+    <form>
+      <label class="icon" title="Send photo"><input class="photo-in" type="file" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></label>
+      <input class="compose" placeholder="Message Alex" autocomplete="off">
+      <button type="button" class="icon mic" title="Voice note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
+      <button class="icon send" title="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+    </form>
+  </section>
+
+  <aside class="lab">
+    <h3>Network lab</h3>
+    <p class="h">Make the network worse and watch the clients recover.</p>
+    <div class="ctl"><label>Latency <span id="latency-val">250 ms</span></label><input id="latency" type="range" min="20" max="1500" step="10" value="250"></div>
+    <div class="ctl"><label class="chk"><input id="shuffle" type="checkbox" checked> Random jitter (events can arrive out of order)</label></div>
+    <ul>
+      <li>Messages render instantly, then get a server sequence number on ack.</li>
+      <li>Order is by server sequence, never by arrival time.</li>
+      <li>Offline sends wait in an outbox and resend on reconnect; the server dedupes by client id.</li>
+      <li>On reconnect the client asks for everything after its last contiguous sequence.</li>
+      <li>Scroll to the top to load older history in pages of 20.</li>
+    </ul>
+    <div id="log"></div>
+  </aside>
+</main>
+<footer>Concept demo with a simulated backend · built with TypeScript and Claude Code</footer>
+<script src="app.js"></script>
+</body>
+</html>
