@@ -90,7 +90,7 @@
   form{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
   label.full{grid-column:1/-1}
-  input,select{font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fcfaf7;color:var(--ink);outline:none}
+  input,select{min-width:0;width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fcfaf7;color:var(--ink);outline:none}
   input:focus,select:focus{border-color:var(--sea-2);box-shadow:0 0 0 3px #d7e8e5}
   .slots{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
   .slot{border:1px solid var(--line);background:#fcfaf7;border-radius:30px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit}
@@ -104,12 +104,15 @@
   @media (max-width:960px){
     .hero,.why,.book{grid-template-columns:1fr}.hero h1{font-size:46px}.services,.reviews{grid-template-columns:1fr}
     .links{display:none}.head{flex-direction:column;align-items:start}.why{padding:48px 28px}.f1{left:14px}
+    form{grid-template-columns:1fr;padding:22px}.book h2,.head h2,.why h2{font-size:36px}
   }
+  @media (max-width:520px){.wrap{padding:0 20px}.hero h1{font-size:38px}.nav .btn{padding:10px 16px;font-size:14px}.strip .wrap{display:grid;grid-template-columns:1fr 1fr}}
+  html,body{overflow-x:hidden}
 </style>
 </head>
 <body>
 <header id="hdr"><div class="wrap nav">
-  <a class="logo" href="#"><span>✳</span>Lumen Dental</a>
+  <a class="logo" href="#"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></span>Lumen Dental</a>
   <nav class="links"><a href="#services">Services</a><a href="#why">Why Lumen</a><a href="#reviews">Reviews</a><a href="#book">Contact</a></nav>
   <a class="btn" href="#book">Book a visit</a>
 </div></header>

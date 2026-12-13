@@ -98,7 +98,7 @@
   .view{display:none} .view.on{display:block}
   .demo-badge{position:fixed;right:16px;bottom:16px;background:#171614;color:#fff;font-size:12px;padding:7px 12px;border-radius:20px;opacity:.85}
   @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:760px){.app{grid-template-columns:1fr}aside{display:none}main{padding:18px}.search{display:none}.pipeline{grid-template-columns:1fr}}
+  @media (max-width:760px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:8px;overflow-x:auto}.brand{padding:0 6px 0 0;font-size:0;gap:0}.nav{display:flex;gap:4px}.nav-label,.side-foot,.nav a:not([data-view]){display:none}.nav a{padding:8px 10px;white-space:nowrap}main{padding:18px}.search{display:none}.topbar{flex-wrap:wrap}.topbar .btn{margin-left:auto}.pipeline{grid-template-columns:1fr}.demo-badge{position:static;display:block;margin:0 18px 18px;text-align:center}th:nth-child(3),td:nth-child(3){display:none}}
 </style>
 </head>
 <body>
@@ -228,7 +228,7 @@ function renderChart(n){
 }
 function renderFunnel(){
   const f=[["Leads",1240,"#5b4bc4"],["Qualified",612,"#b45309"],["Proposal",318,"#0e7490"],["Won",228,"#0f766e"]];
-  document.getElementById("funnel").innerHTML=f.map(s=>`<div class="stage"><div class="meta"><span>${s[0]}</span><b>${s[1].toLocaleString()}</b></div><div class="bar"><div style="width:${s[1]/12.4}%;background:${s[2]}"></div></div></div>`).join("");
+  document.getElementById("funnel").innerHTML=f.map(s=>`<div class="stage"><div class="meta"><span>${s[0]}</span><b>${s[1].toLocaleString("en-US")}</b></div><div class="bar"><div style="width:${s[1]/12.4}%;background:${s[2]}"></div></div></div>`).join("");
 }
 function renderTop(q=""){
   const list=deals.filter(d=>d.s!=="won"&&(d.c+d.t).toLowerCase().includes(q)).sort((a,b)=>b.v-a.v).slice(0,5);

@@ -73,16 +73,16 @@
   .time.on{border-color:var(--lime);color:var(--lime)}
   .time.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
   /* Screen 4 progress */
-  .ringwrap{display:flex;justify-content:center;margin:6px 0 16px;position:relative}
+  .ringwrap{display:flex;justify-content:center;margin:0 0 12px;position:relative}
   .ringwrap .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .ringwrap .c b{font-size:30px;font-weight:800;letter-spacing:-.03em}
-  .bars{display:flex;align-items:end;gap:8px;height:110px;background:var(--card);border-radius:18px;padding:14px 14px 30px;position:relative;margin-bottom:12px}
+  .bars{display:flex;align-items:end;gap:8px;height:96px;background:var(--card);border-radius:18px;padding:14px 14px 30px;position:relative;margin-bottom:12px}
   .bars div{flex:1;background:#2b2f37;border-radius:6px;position:relative}
   .bars div.hi{background:var(--lime)}
   .bars div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .stats div{background:var(--card);border-radius:16px;padding:12px}
-  .stats b{display:block;font-size:20px;font-weight:700;margin-top:2px}
+  .stats div{background:var(--card);border-radius:14px;padding:9px 12px}
+  .stats b{display:block;font-size:18px;font-weight:700;margin-top:2px}
   .caption{text-align:center;margin-top:16px;font-size:13px;color:#5c5a55;font-weight:600}
   .toast{position:absolute;left:18px;right:18px;bottom:90px;background:var(--lime);color:var(--lime-ink);padding:12px 14px;border-radius:14px;font-size:13px;font-weight:700;transform:translateY(20px);opacity:0;transition:.3s}
   .toast.show{transform:none;opacity:1}
@@ -158,7 +158,7 @@
       <div class="body">
         <div class="top"><div><div class="label">This week</div><h2>Your progress</h2></div></div>
         <div class="ringwrap">
-          <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#23262d" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#c6f432" stroke-width="14" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="97" transform="rotate(-90 75 75)"/></svg>
+          <svg width="128" height="128" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#23262d" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#c6f432" stroke-width="14" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="97" transform="rotate(-90 75 75)"/></svg>
           <div class="c"><b>75%</b><span class="label">weekly goal</span></div>
         </div>
         <div class="bars">
