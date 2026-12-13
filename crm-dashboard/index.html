@@ -79,7 +79,7 @@
   .deal .c{color:var(--muted);font-size:12px;margin:2px 0 8px}
   .deal .f{display:flex;justify-content:space-between;align-items:center;font-size:12px}
   .deal .amt{font-weight:600;font-variant-numeric:tabular-nums}
-  .mini-av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:600}
+  .mini-av{width:22px;height:22px;border-radius:50%;flex:none;aspect-ratio:1;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:600}
   .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px}
   /* Table */
   table{width:100%;border-collapse:collapse}
@@ -98,7 +98,7 @@
   .view{display:none} .view.on{display:block}
   .demo-badge{position:fixed;right:16px;bottom:16px;background:#171614;color:#fff;font-size:12px;padding:7px 12px;border-radius:20px;opacity:.85}
   @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:760px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:8px;overflow-x:auto}.brand{padding:0 6px 0 0;font-size:0;gap:0}.nav{display:flex;gap:4px}.nav-label,.side-foot,.nav a:not([data-view]){display:none}.nav a{padding:8px 10px;white-space:nowrap}main{padding:18px}.search{display:none}.topbar{flex-wrap:wrap}.topbar .btn{margin-left:auto}.pipeline{grid-template-columns:1fr}.demo-badge{position:static;display:block;margin:0 18px 18px;text-align:center}th:nth-child(3),td:nth-child(3){display:none}}
+  @media (max-width:760px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:8px;overflow-x:auto}.brand{padding:0 6px 0 0;font-size:0;gap:0}.nav{display:flex;gap:4px}.nav-label,.side-foot,.nav a:not([data-view]){display:none}.nav a{padding:8px 10px;white-space:nowrap}main{padding:18px}.search{display:none}.topbar{flex-wrap:wrap}.topbar .btn{margin-left:auto}.pipeline{grid-template-columns:1fr}.demo-badge{position:static;display:block;margin:0 18px 18px;text-align:center}.t-deals th:nth-child(3),.t-deals td:nth-child(3),.t-contacts th:nth-child(2),.t-contacts td:nth-child(2),.t-contacts th:nth-child(4),.t-contacts td:nth-child(4){display:none}.who small{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -144,7 +144,7 @@
       <div class="row">
         <div class="card">
           <div class="card-head"><h2>Top open deals</h2><span>Sorted by value</span></div>
-          <table><thead><tr><th>Company</th><th>Stage</th><th>Owner</th><th class="num">Value</th></tr></thead><tbody id="topDeals"></tbody></table>
+          <table class="t-deals"><thead><tr><th>Company</th><th>Stage</th><th>Owner</th><th class="num">Value</th></tr></thead><tbody id="topDeals"></tbody></table>
         </div>
         <div class="card">
           <div class="card-head"><h2>Recent activity</h2><span>Today</span></div>
@@ -161,7 +161,7 @@
     <!-- CONTACTS -->
     <section class="view" id="v-contacts">
       <div class="card">
-        <table><thead><tr><th>Name</th><th>Company</th><th>Status</th><th>Last contact</th><th class="num">Lifetime value</th></tr></thead><tbody id="contacts"></tbody></table>
+        <table class="t-contacts"><thead><tr><th>Name</th><th>Company</th><th>Status</th><th>Last contact</th><th class="num">Lifetime value</th></tr></thead><tbody id="contacts"></tbody></table>
       </div>
     </section>
   </main>
