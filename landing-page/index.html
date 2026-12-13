@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Dental Studio — Modern Dentistry in Austin (Demo)</title>
+<meta name="description" content="Concept landing page for a modern dental clinic. Demo project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#f7f3ec;--ink:#1d2a2b;--muted:#5d6b6b;--sea:#1f5e5b;--sea-2:#2f7d78;--sand:#e8dccb;--line:#e4ddd1;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  /* Nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(247,243,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;height:76px;gap:36px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:21px;font-weight:600}
+  .logo span{width:30px;height:30px;border-radius:50%;background:var(--sea);display:grid;place-items:center;color:#fff;font-size:15px}
+  .links{display:flex;gap:28px;font-size:15px;color:var(--muted);margin-left:auto}
+  .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--sea);color:#fff;font-weight:600;font-size:15px;padding:13px 22px;border-radius:40px;border:0;cursor:pointer;transition:background .2s,transform .2s;font-family:inherit}
+  .btn:hover{background:#174a48;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid #cfc6b8}
+  .btn.ghost:hover{background:#efe8dc}
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:64px 0 80px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sea-2);margin-bottom:22px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--sea-2)}
+  .hero h1{font-size:64px;margin-bottom:22px}
+  .hero h1 em{font-style:italic;color:var(--sea)}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:32px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+  .proof{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
+  .faces{display:flex}
+  .faces i{width:36px;height:36px;border-radius:50%;border:2px solid var(--cream);margin-left:-10px;display:block}
+  .faces i:first-child{margin-left:0}
+  .stars{color:#c48a2c;letter-spacing:2px}
+  .hero-art{position:relative;aspect-ratio:4/4.6;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#cfe0dc 0%,#9ec1bb 55%,#5f9690 100%)}
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .float{position:absolute;background:var(--white);border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(29,42,43,.14);font-size:14px}
+  .float b{display:block;font-size:15px}
+  .float small{color:var(--muted)}
+  .f1{left:22px;bottom:34px;display:flex;gap:12px;align-items:center}
+  .f1 .ic{width:40px;height:40px;border-radius:12px;background:#e4f0ee;display:grid;place-items:center;font-size:19px}
+  .f2{right:22px;top:26px}
+  /* Strip */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+  .strip .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .stat b{font-family:Fraunces,serif;font-size:34px;font-weight:500;display:block}
+  .stat span{color:var(--muted);font-size:14px}
+  /* Services */
+  section.block{padding:96px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+  .head h2{font-size:46px;max-width:560px}
+  .head p{color:var(--muted);max-width:380px}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .svc{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s,box-shadow .25s}
+  .svc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(29,42,43,.08)}
+  .svc .ic{width:48px;height:48px;border-radius:14px;background:#e4f0ee;display:grid;place-items:center;margin-bottom:22px}
+  .svc h3{font-size:24px;margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .svc .price{font-size:14px;font-weight:600;color:var(--sea)}
+  /* Why */
+  .why{background:var(--sea);color:#e9f1ef;border-radius:32px;padding:72px 64px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .why h2{font-size:44px;color:#fff;margin-bottom:18px}
+  .why p{color:#b9d1cd}
+  .why ul{list-style:none;display:grid;gap:22px}
+  .why li{display:flex;gap:16px}
+  .why li span{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:14px}
+  .why li b{display:block;color:#fff;margin-bottom:2px}
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rev{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:18px}
+  .rev q{font-family:Fraunces,serif;font-size:20px;line-height:1.35;quotes:none}
+  .rev .who{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:14px}
+  .rev .who i{width:40px;height:40px;border-radius:50%;display:block}
+  .rev .who small{display:block;color:var(--muted)}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  /* Booking */
+  .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .book h2{font-size:46px;margin-bottom:16px}
+  .book p{color:var(--muted);margin-bottom:28px}
+  .info{display:grid;gap:14px;font-size:15px}
+  .info div{display:flex;gap:12px}
+  form{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+  label.full{grid-column:1/-1}
+  input,select{font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fcfaf7;color:var(--ink);outline:none}
+  input:focus,select:focus{border-color:var(--sea-2);box-shadow:0 0 0 3px #d7e8e5}
+  .slots{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+  .slot{border:1px solid var(--line);background:#fcfaf7;border-radius:30px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .slot.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  form .btn{grid-column:1/-1;justify-content:center;padding:15px}
+  .ok{grid-column:1/-1;display:none;background:#e4f0ee;color:var(--sea);border-radius:12px;padding:14px;font-weight:600;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:960px){
+    .hero,.why,.book{grid-template-columns:1fr}.hero h1{font-size:46px}.services,.reviews{grid-template-columns:1fr}
+    .links{display:none}.head{flex-direction:column;align-items:start}.why{padding:48px 28px}.f1{left:14px}
+  }
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap nav">
+  <a class="logo" href="#"><span>✳</span>Lumen Dental</a>
+  <nav class="links"><a href="#services">Services</a><a href="#why">Why Lumen</a><a href="#reviews">Reviews</a><a href="#book">Contact</a></nav>
+  <a class="btn" href="#book">Book a visit</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">Modern dentistry · Austin, TX</div>
+    <h1>Calm, gentle care for a <em>healthier</em> smile.</h1>
+    <p class="lead">From routine cleanings to Invisalign and implants — unhurried appointments, transparent pricing and a team that actually listens.</p>
+    <div class="cta"><a class="btn" href="#book">Book your first visit →</a><a class="btn ghost" href="#services">Explore services</a></div>
+    <div class="proof"><div class="faces"><i style="background:#c9a98a"></i><i style="background:#8fb3ad"></i><i style="background:#d8c3a5"></i><i style="background:#6f8f8b"></i></div><div><span class="stars">★★★★★</span><br>4.9 from 1,200+ patients</div></div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 400 460" aria-hidden="true">
+      <circle cx="320" cy="90" r="120" fill="#ffffff" opacity=".18"/>
+      <circle cx="80" cy="400" r="140" fill="#1f5e5b" opacity=".18"/>
+      <path d="M200 120c-34 0-52 14-74 14s-38-10-58-2c-30 12-34 58-20 98 12 34 18 80 34 120 10 26 32 30 40-2 8-30 12-78 28-78h100c16 0 20 48 28 78 8 32 30 28 40 2 16-40 22-86 34-120 14-40 10-86-20-98-20-8-36 2-58 2s-40-14-74-14z" transform="translate(50,70) scale(.75)" fill="#fffdf9" stroke="#e8dccb" stroke-width="3"/>
+      <path transform="translate(50,70) scale(.75)" d="M150 190c18 10 82 10 100 0" stroke="#d8ccb9" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="292" cy="150" r="7" fill="#fff"/><circle cx="312" cy="176" r="4" fill="#fff"/><circle cx="276" cy="186" r="3" fill="#fff"/>
+    </svg>
+    <div class="float f2"><b>Same-week appointments</b><small>Next opening: Thu, 10:30 AM</small></div>
+    <div class="float f1"><div class="ic">🛡️</div><div><b>Most insurance accepted</b><small>Delta, Cigna, Aetna & more</small></div></div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <div class="stat"><b>12+</b><span>years caring for Austin</span></div>
+  <div class="stat"><b>18,000</b><span>smiles treated</span></div>
+  <div class="stat"><b>4.9 ★</b><span>average rating</span></div>
+  <div class="stat"><b>0%</b><span>financing available</span></div>
+</div></div>
+
+<section class="block" id="services"><div class="wrap">
+  <div class="head reveal"><h2>Everything your smile needs, under one roof.</h2><p>Clear treatment plans and upfront prices — no surprises after the appointment.</p></div>
+  <div class="services">
+    <div class="svc reveal"><div class="ic">🪥</div><h3>Cleanings & checkups</h3><p>Thorough, gentle hygiene visits with digital X-rays and an oral cancer screening.</p><div class="price">From $95</div></div>
+    <div class="svc reveal"><div class="ic">✨</div><h3>Teeth whitening</h3><p>In-office whitening that brightens up to 8 shades in a single 60-minute session.</p><div class="price">From $349</div></div>
+    <div class="svc reveal"><div class="ic">😁</div><h3>Invisalign</h3><p>Nearly invisible aligners, planned with a 3D scan so you can preview your results.</p><div class="price">From $3,900</div></div>
+    <div class="svc reveal"><div class="ic">🦷</div><h3>Dental implants</h3><p>Permanent, natural-looking replacements for missing teeth, done in-house.</p><div class="price">From $2,800</div></div>
+    <div class="svc reveal"><div class="ic">🧸</div><h3>Kids' dentistry</h3><p>Friendly first visits that help children feel safe and curious, not scared.</p><div class="price">From $75</div></div>
+    <div class="svc reveal"><div class="ic">⏱️</div><h3>Emergency care</h3><p>Toothache or chipped tooth? Same-day emergency slots, including Saturdays.</p><div class="price">Call anytime</div></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="why"><div class="why reveal">
+  <div><h2>Dentistry that feels different.</h2><p>We built Lumen for people who have put off the dentist for years. Longer appointments, quiet rooms and honest advice — never a hard sell.</p></div>
+  <ul>
+    <li><span>01</span><div><b>Unhurried, 60-minute visits</b>Time to explain every step and answer every question.</div></li>
+    <li><span>02</span><div><b>Transparent pricing</b>A written estimate before any treatment begins.</div></li>
+    <li><span>03</span><div><b>Comfort-first technology</b>Digital scans instead of goopy impressions, and sedation options.</div></li>
+    <li><span>04</span><div><b>Evening & Saturday hours</b>Appointments that fit around your work and family.</div></li>
+  </ul>
+</div></div>
+
+<section class="block" id="reviews"><div class="wrap">
+  <div class="head reveal"><h2>Patients who stopped dreading the dentist.</h2></div>
+  <div class="reviews">
+    <div class="rev reveal"><div class="stars">★★★★★</div><q>I hadn't been to a dentist in six years. Nobody judged me, and they explained everything before they started.</q><div class="who"><i style="background:#c9a98a"></i><div>Sample patient<small>Invisalign</small></div></div></div>
+    <div class="rev reveal"><div class="stars">★★★★★</div><q>Booking online took two minutes and the price was exactly what they quoted. Rare these days.</q><div class="who"><i style="background:#8fb3ad"></i><div>Sample patient<small>Whitening</small></div></div></div>
+    <div class="rev reveal"><div class="stars">★★★★★</div><q>My kids actually look forward to their checkups now. The team is incredibly patient.</q><div class="who"><i style="background:#d8c3a5"></i><div>Sample patient<small>Kids' dentistry</small></div></div></div>
+  </div>
+  <p class="note">Placeholder testimonials for this concept design.</p>
+</div></section>
+
+<section class="block" id="book" style="padding-top:20px"><div class="wrap book">
+  <div class="reveal">
+    <h2>Book your first visit.</h2>
+    <p>Pick a time that works for you — we'll confirm by text within one business hour.</p>
+    <div class="info"><div>📍 1820 South Lamar Blvd, Austin, TX</div><div>🕘 Mon–Fri 8am–7pm · Sat 9am–2pm</div><div>📞 (512) 555-0148</div></div>
+  </div>
+  <form class="reveal" id="form" novalidate>
+    <label>Full name<input required placeholder="Jane Cooper"></label>
+    <label>Phone<input required type="tel" placeholder="(512) 555-0123"></label>
+    <label class="full">Reason for visit<select><option>Cleaning & checkup</option><option>Whitening</option><option>Invisalign consultation</option><option>Implants consultation</option><option>Emergency</option></select></label>
+    <label class="full" style="margin-bottom:-6px">Preferred time this week</label>
+    <div class="slots" id="slots"><button type="button" class="slot">Tue 9:00</button><button type="button" class="slot on">Wed 11:30</button><button type="button" class="slot">Thu 10:30</button><button type="button" class="slot">Thu 4:00</button><button type="button" class="slot">Sat 9:30</button></div>
+    <button class="btn" type="submit">Request appointment</button>
+    <div class="ok" id="ok">✓ Thanks! This is a demo — no request was sent.</div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Lumen Dental Studio — concept design, not a real clinic.</span><span>Demo project</span></div></footer>
+
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.getElementById('slots').addEventListener('click',e=>{if(!e.target.classList.contains('slot'))return;document.querySelectorAll('.slot').forEach(s=>s.classList.remove('on'));e.target.classList.add('on')});
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stride — Fitness Class Booking App (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0e0f12;--card:#17191e;--card2:#1f2229;--ink:#f4f3f0;--muted:#8d9099;--lime:#c6f432;--lime-ink:#1a2203;--coral:#ff7a59;--sky:#6cc4ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#e9e6df;color:#1b1b1b;min-height:100vh}
+  .stage{max-width:1400px;margin:0 auto;padding:56px 40px 64px}
+  .intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+  .intro h1{font-size:44px;letter-spacing:-.03em;line-height:1.05;font-weight:800}
+  .intro h1 span{color:#5b7d00}
+  .intro p{max-width:430px;color:#5c5a55;font-size:16px;line-height:1.55}
+  .phones{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+  .phone{width:300px;height:620px;border-radius:46px;background:#000;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.25),inset 0 0 0 2px #2a2a2a;flex:none}
+  .screen{width:100%;height:100%;border-radius:37px;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:13px;font-weight:600}
+  .island{width:92px;height:26px;background:#000;border-radius:20px;position:absolute;left:50%;top:9px;transform:translateX(-50%)}
+  .body{padding:12px 18px;flex:1;overflow:hidden}
+  .label{color:var(--muted);font-size:12px;font-weight:500}
+  h2{font-size:22px;letter-spacing:-.02em;font-weight:700}
+  h3{font-size:15px;font-weight:600}
+  .tabbar{display:flex;justify-content:space-around;padding:12px 10px 22px;border-top:1px solid #23262d;background:#121317}
+  .tabbar div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+  .tabbar div.on{color:var(--lime)}
+  .tabbar svg{width:20px;height:20px}
+  /* Screen 1 onboarding */
+  .onb{background:radial-gradient(120% 70% at 50% 15%,#2c3a08 0%,var(--bg) 60%)}
+  .onb .art{height:300px;position:relative;margin-top:10px}
+  .ring{position:absolute;border-radius:50%;border:2px solid rgba(198,244,50,.25);left:50%;top:50%;transform:translate(-50%,-50%)}
+  .onb .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:36px;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);font-size:52px;font-weight:800;box-shadow:0 20px 50px rgba(198,244,50,.3)}
+  .chip{position:absolute;background:var(--card2);border-radius:14px;padding:8px 11px;font-size:11px;font-weight:600;display:flex;gap:6px;align-items:center}
+  .onb h2{font-size:30px;line-height:1.08;margin-bottom:10px}
+  .onb p{color:var(--muted);font-size:14px;line-height:1.5}
+  .cta{display:block;width:100%;background:var(--lime);color:var(--lime-ink);text-align:center;font-weight:700;padding:15px;border-radius:16px;margin-top:20px;font-size:15px;border:0;font-family:inherit;cursor:pointer}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#3a3d45}.dots i.on{width:18px;background:var(--lime)}
+  /* Screen 2 home */
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .me{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff9a7a,#ff5f6d)}
+  .streak{background:linear-gradient(135deg,#d7ff52,#a6d61c);color:var(--lime-ink);border-radius:22px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden}
+  .streak b{font-size:34px;font-weight:800;letter-spacing:-.03em}
+  .streak small{display:block;font-weight:600;opacity:.75;font-size:12px}
+  .week{display:flex;gap:6px;margin-top:12px}
+  .week span{flex:1;height:28px;border-radius:8px;background:rgba(26,34,3,.15);display:grid;place-items:center;font-size:10px;font-weight:700}
+  .week span.done{background:var(--lime-ink);color:var(--lime)}
+  .sec{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+  .sec a{color:var(--lime);font-size:12px;font-weight:600}
+  .cls{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:11px;margin-bottom:9px;cursor:pointer;transition:background .2s}
+  .cls:hover{background:var(--card2)}
+  .thumb{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:24px}
+  .cls .m{flex:1;min-width:0}
+  .cls .m small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+  .spots{font-size:11px;font-weight:700;padding:5px 8px;border-radius:10px;background:#252830;color:var(--ink);white-space:nowrap}
+  .spots.low{background:rgba(255,122,89,.15);color:var(--coral)}
+  /* Screen 3 detail */
+  .hero{height:220px;background:linear-gradient(160deg,#ff9a6b,#ff5f6d 55%,#7b2ff7);position:relative;margin:-12px -18px 16px;padding:52px 18px 18px;display:flex;flex-direction:column;justify-content:space-between}
+  .hero .back{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center;font-size:16px}
+  .hero h2{font-size:26px;color:#fff}
+  .hero .tagx{display:inline-block;background:rgba(0,0,0,.25);color:#fff;font-size:11px;font-weight:600;padding:5px 9px;border-radius:10px;margin-bottom:8px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .facts div{background:var(--card);border-radius:14px;padding:10px;text-align:center}
+  .facts b{display:block;font-size:15px}.facts small{color:var(--muted);font-size:11px}
+  .coach{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+  .coach i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#6cc4ff,#3a6cf4);display:block}
+  .coach small{color:var(--muted);font-size:12px;display:block}
+  .times{display:flex;gap:7px;margin-bottom:6px}
+  .time{flex:1;text-align:center;padding:10px 0;border-radius:12px;background:var(--card);font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent}
+  .time.on{border-color:var(--lime);color:var(--lime)}
+  .time.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+  /* Screen 4 progress */
+  .ringwrap{display:flex;justify-content:center;margin:6px 0 16px;position:relative}
+  .ringwrap .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ringwrap .c b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .bars{display:flex;align-items:end;gap:8px;height:110px;background:var(--card);border-radius:18px;padding:14px 14px 30px;position:relative;margin-bottom:12px}
+  .bars div{flex:1;background:#2b2f37;border-radius:6px;position:relative}
+  .bars div.hi{background:var(--lime)}
+  .bars div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stats div{background:var(--card);border-radius:16px;padding:12px}
+  .stats b{display:block;font-size:20px;font-weight:700;margin-top:2px}
+  .caption{text-align:center;margin-top:16px;font-size:13px;color:#5c5a55;font-weight:600}
+  .toast{position:absolute;left:18px;right:18px;bottom:90px;background:var(--lime);color:var(--lime-ink);padding:12px 14px;border-radius:14px;font-size:13px;font-weight:700;transform:translateY(20px);opacity:0;transition:.3s}
+  .toast.show{transform:none;opacity:1}
+  .foot{text-align:center;color:#7a776f;font-size:13px;margin-top:40px}
+  @media (max-width:700px){.intro{flex-direction:column;align-items:start}.intro h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="intro">
+    <h1>Stride — book a class<br>in <span>two taps.</span></h1>
+    <p>Concept iOS &amp; Android app for a boutique fitness studio: onboarding, class schedule, booking flow and progress tracking. Interactive prototype — tap the classes and time slots.</p>
+  </div>
+
+  <div class="phones">
+    <!-- 1 Onboarding -->
+    <div><div class="phone"><div class="screen onb">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="art">
+          <div class="ring" style="width:250px;height:250px"></div>
+          <div class="ring" style="width:180px;height:180px;border-color:rgba(198,244,50,.4)"></div>
+          <div class="big">S</div>
+          <div class="chip" style="left:6px;top:40px">🔥 12-day streak</div>
+          <div class="chip" style="right:0;top:110px">🧘 Yoga · 7:00</div>
+          <div class="chip" style="left:20px;bottom:30px">⚡ 540 kcal</div>
+        </div>
+        <h2>Train smarter,<br>show up more.</h2>
+        <p>Book classes at your favorite studios, track every workout and keep your streak alive.</p>
+        <button class="cta">Get started</button>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div></div><div class="caption">Onboarding</div></div>
+
+    <!-- 2 Home -->
+    <div><div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="top"><div><div class="label">Good morning</div><h2>Hi, Sarah 👋</h2></div><div class="me"></div></div>
+        <div class="streak"><small>Current streak</small><b>12 days</b>
+          <div class="week"><span class="done">M</span><span class="done">T</span><span class="done">W</span><span class="done">T</span><span class="done">F</span><span>S</span><span>S</span></div></div>
+        <div class="sec"><h3>Today's classes</h3><a>See all</a></div>
+        <div id="list"></div>
+      </div>
+      <div class="tabbar">
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>Schedule</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>Progress</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</div>
+      </div>
+    </div></div><div class="caption">Home &amp; schedule</div></div>
+
+    <!-- 3 Detail -->
+    <div><div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="body">
+        <div class="hero" id="hero"><div class="back">‹</div><div><span class="tagx" id="dTag">HIIT · Intermediate</span><h2 id="dName">Power HIIT</h2></div></div>
+        <div class="facts"><div><b id="dDur">45 min</b><small>Duration</small></div><div><b id="dKcal">520</b><small>kcal</small></div><div><b id="dSpots">3 left</b><small>Spots</small></div></div>
+        <div class="coach"><i></i><div><h3 id="dCoach">Marcus Bell</h3><small>Coach · 4.9 ★ (320 reviews)</small></div></div>
+        <div class="label" style="margin-bottom:8px">Choose a time</div>
+        <div class="times" id="times"><div class="time full">7:00</div><div class="time on">12:30</div><div class="time">18:00</div><div class="time">19:30</div></div>
+        <button class="cta" id="book">Book class · 1 credit</button>
+      </div>
+      <div class="toast" id="toast">✓ You're booked! See you at 12:30.</div>
+    </div></div><div class="caption">Class details &amp; booking</div></div>
+
+    <!-- 4 Progress -->
+    <div><div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="top"><div><div class="label">This week</div><h2>Your progress</h2></div></div>
+        <div class="ringwrap">
+          <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#23262d" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#c6f432" stroke-width="14" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="97" transform="rotate(-90 75 75)"/></svg>
+          <div class="c"><b>75%</b><span class="label">weekly goal</span></div>
+        </div>
+        <div class="bars">
+          <div style="height:55%"><span>M</span></div><div style="height:80%" class="hi"><span>T</span></div><div style="height:40%"><span>W</span></div><div style="height:95%" class="hi"><span>T</span></div><div style="height:65%"><span>F</span></div><div style="height:20%"><span>S</span></div><div style="height:8%"><span>S</span></div>
+        </div>
+        <div class="stats"><div><span class="label">Workouts</span><b>5</b></div><div><span class="label">Active time</span><b>4h 10m</b></div><div><span class="label">Calories</span><b>2,640</b></div><div><span class="label">Avg. heart rate</span><b>142</b></div></div>
+      </div>
+      <div class="tabbar">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>Schedule</div>
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>Progress</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</div>
+      </div>
+    </div></div><div class="caption">Progress tracking</div></div>
+  </div>
+  <p class="foot">Demo project · UI concept with sample data · built as an interactive web prototype</p>
+</div>
+
+<script>
+const classes=[
+  {n:"Power HIIT",t:"HIIT · Intermediate",time:"12:30 · Studio A",d:"45 min",k:520,s:3,c:"Marcus Bell",e:"🔥",bg:"linear-gradient(160deg,#ff9a6b,#ff5f6d 55%,#7b2ff7)",tb:"rgba(255,122,89,.18)"},
+  {n:"Sunrise Yoga",t:"Yoga · All levels",time:"18:00 · Studio B",d:"60 min",k:240,s:9,c:"Lena Ortiz",e:"🧘",bg:"linear-gradient(160deg,#9be7c4,#3fb68b 55%,#1b6b5a)",tb:"rgba(108,196,255,.15)"},
+  {n:"Spin & Sprint",t:"Cycling · Advanced",time:"19:30 · Ride Room",d:"40 min",k:610,s:2,c:"Tyler Grant",e:"🚴",bg:"linear-gradient(160deg,#6cc4ff,#3a6cf4 55%,#1d2a7a)",tb:"rgba(198,244,50,.15)"}];
+const list=document.getElementById("list");
+list.innerHTML=classes.map((c,i)=>`<div class="cls" data-i="${i}"><div class="thumb" style="background:${c.tb}">${c.e}</div><div class="m"><h3>${c.n}</h3><small>${c.time}</small></div><span class="spots ${c.s<=3?"low":""}">${c.s} left</span></div>`).join("");
+list.addEventListener("click",e=>{const el=e.target.closest(".cls");if(!el)return;const c=classes[+el.dataset.i];
+  hero.style.background=c.bg;dName.textContent=c.n;dTag.textContent=c.t;dDur.textContent=c.d;dKcal.textContent=c.k;dSpots.textContent=c.s+" left";dCoach.textContent=c.c;});
+times.addEventListener("click",e=>{const t=e.target;if(!t.classList.contains("time")||t.classList.contains("full"))return;document.querySelectorAll(".time").forEach(x=>x.classList.remove("on"));t.classList.add("on");toast.textContent="✓ You're booked! See you at "+t.textContent+".";});
+book.addEventListener("click",()=>{toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200);});
+</script>
+</body>
+</html>

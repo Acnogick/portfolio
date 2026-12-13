@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind CRM — Sales Dashboard (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f5f2; --panel:#ffffff; --ink:#1c1b19; --muted:#6f6b64; --line:#e7e4de;
+    --accent:#0f766e; --accent-soft:#e3f1ef; --amber:#b45309; --amber-soft:#fbeedd;
+    --rose:#be123c; --rose-soft:#fbe4ea; --violet:#5b4bc4; --violet-soft:#ebe8fa;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+  .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+  /* Sidebar */
+  aside{background:#171614;color:#d8d4cc;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px;color:#fff;font-weight:700;font-size:16px;letter-spacing:-.01em}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center;font-size:15px}
+  .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7d786f;padding:14px 10px 6px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;color:inherit;text-decoration:none;cursor:pointer;font-weight:500}
+  .nav a:hover{background:#24221f}
+  .nav a.active{background:#2a2825;color:#fff}
+  .nav svg{width:17px;height:17px;flex:none;opacity:.85}
+  .nav .count{margin-left:auto;font-size:11px;background:#333029;padding:1px 7px;border-radius:20px;color:#bdb8ae}
+  .side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid #2a2825}
+  .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:12px;color:#fff;flex:none}
+  .side-foot small{display:block;color:#8a857c;font-size:12px}
+  /* Main */
+  main{padding:26px 32px 40px;min-width:0}
+  .topbar{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+  .topbar h1{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .topbar p{color:var(--muted);font-size:13px}
+  .search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:280px;color:var(--muted)}
+  .search input{border:0;outline:0;font:inherit;width:100%;background:transparent;color:var(--ink)}
+  .btn{border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .btn:hover{background:#000}
+  .seg{display:flex;background:#ebe8e2;border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;font:inherit;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}
+  .seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .kpi .label{color:var(--muted);font-size:13px;font-weight:500;display:flex;justify-content:space-between}
+  .kpi .value{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .delta{font-size:12px;font-weight:600;padding:2px 7px;border-radius:20px}
+  .up{color:var(--accent);background:var(--accent-soft)} .down{color:var(--rose);background:var(--rose-soft)}
+  .kpi .sub{color:var(--muted);font-size:12px;margin-left:6px}
+  .spark{display:block;margin-top:10px;width:100%;height:34px}
+  /* Grid */
+  .row{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:20px}
+  .card h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .card-head span{color:var(--muted);font-size:12px}
+  #chart{width:100%;height:240px;display:block}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  /* Funnel */
+  .funnel .stage{margin-bottom:13px}
+  .funnel .meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+  .funnel .meta b{font-weight:600;font-variant-numeric:tabular-nums}
+  .bar{height:9px;background:#f0ede7;border-radius:6px;overflow:hidden}
+  .bar div{height:100%;border-radius:6px;transition:width .6s ease}
+  .conv{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+  .conv b{color:var(--ink)}
+  /* Pipeline */
+  .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .col{background:#f1efea;border-radius:12px;padding:10px;min-height:120px}
+  .col.drag{outline:2px dashed var(--accent);outline-offset:-2px}
+  .col-head{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px;font-weight:600;font-size:13px}
+  .col-head small{color:var(--muted);font-weight:500}
+  .deal{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:grab;transition:box-shadow .15s}
+  .deal:hover{box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .deal.dragging{opacity:.4}
+  .deal .t{font-weight:600;font-size:13px}
+  .deal .c{color:var(--muted);font-size:12px;margin:2px 0 8px}
+  .deal .f{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+  .deal .amt{font-weight:600;font-variant-numeric:tabular-nums}
+  .mini-av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:600}
+  .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px}
+  /* Table */
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12px;color:var(--muted);font-weight:500;padding:0 10px 10px;border-bottom:1px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid #f0ede7;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  td .who{display:flex;align-items:center;gap:10px}
+  td .who small{display:block;color:var(--muted);font-size:12px}
+  .status{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  /* Activity */
+  .act{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f0ede7}
+  .act:last-child{border-bottom:0}
+  .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:14px}
+  .act p{font-size:13px} .act small{color:var(--muted);font-size:12px}
+  .view{display:none} .view.on{display:block}
+  .demo-badge{position:fixed;right:16px;bottom:16px;background:#171614;color:#fff;font-size:12px;padding:7px 12px;border-radius:20px;opacity:.85}
+  @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:760px){.app{grid-template-columns:1fr}aside{display:none}main{padding:18px}.search{display:none}.pipeline{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">✦</div>Northwind CRM</div>
+    <nav class="nav">
+      <a class="active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a data-view="pipeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h10M4 19h6"/></svg>Pipeline<span class="count" id="dealCount">12</span></a>
+      <a data-view="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c-.5-2.4-1.8-4-3.6-4.8"/></svg>Contacts</a>
+      <div class="nav-label">Workspace</div>
+      <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+      <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H7l-3 3z"/></svg>Inbox<span class="count">5</span></a>
+      <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+    </nav>
+    <div class="side-foot"><div class="avatar" style="background:#0f766e">EM</div><div>Emily Moore<small>Sales Manager</small></div></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div><h1 id="title">Good morning, Emily</h1><p id="subtitle">Here's how your pipeline is performing this quarter.</p></div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search deals or contacts…"></label>
+      <button class="btn" id="addDeal">+ New deal</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="view on" id="v-dashboard">
+      <div class="kpis" id="kpis"></div>
+      <div class="row">
+        <div class="card">
+          <div class="card-head"><h2>Revenue</h2>
+            <div class="seg" id="range"><button data-r="6">6M</button><button class="on" data-r="12">12M</button></div>
+          </div>
+          <svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none"></svg>
+          <div class="legend" style="margin-top:10px"><span><i style="background:var(--accent)"></i>Closed revenue</span><span><i style="background:#cfc9bf"></i>Target</span></div>
+        </div>
+        <div class="card funnel">
+          <div class="card-head"><h2>Sales funnel</h2><span>This quarter</span></div>
+          <div id="funnel"></div>
+          <div class="conv"><span>Lead → Won conversion</span><b>18.4%</b></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="card">
+          <div class="card-head"><h2>Top open deals</h2><span>Sorted by value</span></div>
+          <table><thead><tr><th>Company</th><th>Stage</th><th>Owner</th><th class="num">Value</th></tr></thead><tbody id="topDeals"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Recent activity</h2><span>Today</span></div>
+          <div id="activity"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="view" id="v-pipeline">
+      <div class="pipeline" id="board"></div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="view" id="v-contacts">
+      <div class="card">
+        <table><thead><tr><th>Name</th><th>Company</th><th>Status</th><th>Last contact</th><th class="num">Lifetime value</th></tr></thead><tbody id="contacts"></tbody></table>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="demo-badge">Demo project · sample data</div>
+
+<script>
+const people={EM:["Emily Moore","#0f766e"],JR:["Jason Reed","#5b4bc4"],AK:["Aisha Khan","#b45309"],DL:["Daniel Lee","#be123c"]};
+const stages=[
+  {id:"lead",name:"New lead",tag:["#5b4bc4","#ebe8fa"]},
+  {id:"qual",name:"Qualified",tag:["#b45309","#fbeedd"]},
+  {id:"prop",name:"Proposal",tag:["#0e7490","#e0f2f6"]},
+  {id:"won",name:"Won",tag:["#0f766e","#e3f1ef"]}];
+let deals=[
+  {t:"Annual license",c:"Brightline Logistics",v:48000,s:"prop",o:"EM"},
+  {t:"Fleet tracking rollout",c:"Harbor Freight Co.",v:36500,s:"qual",o:"JR"},
+  {t:"Clinic booking system",c:"Evergreen Dental",v:12800,s:"lead",o:"AK"},
+  {t:"POS integration",c:"Maple & Rye Bakery",v:7400,s:"won",o:"DL"},
+  {t:"Enterprise onboarding",c:"Summit Health",v:62000,s:"prop",o:"EM"},
+  {t:"Loyalty program app",c:"Urban Fit Gyms",v:21000,s:"qual",o:"AK"},
+  {t:"Data migration",c:"Clearwater Realty",v:9800,s:"lead",o:"JR"},
+  {t:"Support plan renewal",c:"Northpoint Legal",v:15600,s:"won",o:"EM"},
+  {t:"Inventory module",c:"Coastline Outfitters",v:18200,s:"lead",o:"DL"},
+  {t:"Multi-store setup",c:"GreenLeaf Markets",v:29400,s:"prop",o:"JR"},
+  {t:"Analytics add-on",c:"Bluebird Media",v:11300,s:"qual",o:"DL"},
+  {t:"Website + CRM bundle",c:"Riverside Auto",v:24700,s:"won",o:"AK"}];
+const fmt=n=>"$"+n.toLocaleString("en-US");
+const av=(k,s=22)=>`<div class="mini-av" style="background:${people[k][1]};width:${s}px;height:${s}px">${k}</div>`;
+const stageOf=id=>stages.find(s=>s.id===id);
+const tag=s=>`<span class="status" style="color:${s.tag[0]};background:${s.tag[1]}">${s.name}</span>`;
+
+function spark(points,color){
+  const w=200,h=34,max=Math.max(...points),min=Math.min(...points);
+  const p=points.map((v,i)=>`${(i/(points.length-1))*w},${h-3-((v-min)/(max-min||1))*(h-6)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function renderKpis(){
+  const won=deals.filter(d=>d.s==="won").reduce((a,d)=>a+d.v,0)+184300;
+  const open=deals.filter(d=>d.s!=="won");
+  const k=[
+    ["Closed revenue",fmt(won),"+12.4%","up","vs last quarter",[30,34,31,38,42,40,47,52],"#0f766e"],
+    ["Open pipeline",fmt(open.reduce((a,d)=>a+d.v,0)),"+8.1%","up",open.length+" active deals",[22,25,24,28,27,31,30,34],"#5b4bc4"],
+    ["Win rate","34.2%","+2.3 pts","up","last 90 days",[28,29,31,30,32,31,33,34],"#b45309"],
+    ["Avg. sales cycle","26 days","−3 days","up","faster than Q3",[34,33,31,32,29,28,27,26],"#0e7490"]];
+  document.getElementById("kpis").innerHTML=k.map(x=>`<div class="card kpi"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><span class="delta ${x[3]}">${x[2]}</span><span class="sub">${x[4]}</span>${spark(x[5],x[6])}</div>`).join("");
+}
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const rev=[42,48,45,53,58,55,63,67,64,72,78,84], target=[45,47,49,51,53,55,57,59,61,63,65,67];
+function renderChart(n){
+  const svg=document.getElementById("chart"),W=640,H=240,pl=40,pr=10,pt=10,pb=28;
+  const r=rev.slice(-n),t=target.slice(-n),m=months.slice(-n),max=100;
+  const x=i=>pl+i*(W-pl-pr)/(n-1), y=v=>pt+(1-v/max)*(H-pt-pb);
+  let g="";
+  for(let v=0;v<=100;v+=25){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#eeeae3"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#9a958c">$${v}k</text>`;}
+  m.forEach((mm,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#9a958c">${mm}</text>`);
+  const line=a=>a.map((v,i)=>`${i?"L":"M"}${x(i)},${y(v)}`).join(" ");
+  g+=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f766e" stop-opacity=".22"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/></linearGradient></defs>`;
+  g+=`<path d="${line(r)} L${x(n-1)},${y(0)} L${x(0)},${y(0)}Z" fill="url(#gr)"/>`;
+  g+=`<path d="${line(t)}" fill="none" stroke="#cfc9bf" stroke-width="2" stroke-dasharray="5 5"/>`;
+  g+=`<path d="${line(r)}" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>`;
+  r.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===n-1?4.5:0}" fill="#fff" stroke="#0f766e" stroke-width="2.5"/>`);
+  g+=`<text x="${x(n-1)-8}" y="${y(r[n-1])-12}" text-anchor="end" font-size="12" font-weight="600" fill="#1c1b19">$${r[n-1]}k</text>`;
+  svg.innerHTML=g;
+}
+function renderFunnel(){
+  const f=[["Leads",1240,"#5b4bc4"],["Qualified",612,"#b45309"],["Proposal",318,"#0e7490"],["Won",228,"#0f766e"]];
+  document.getElementById("funnel").innerHTML=f.map(s=>`<div class="stage"><div class="meta"><span>${s[0]}</span><b>${s[1].toLocaleString()}</b></div><div class="bar"><div style="width:${s[1]/12.4}%;background:${s[2]}"></div></div></div>`).join("");
+}
+function renderTop(q=""){
+  const list=deals.filter(d=>d.s!=="won"&&(d.c+d.t).toLowerCase().includes(q)).sort((a,b)=>b.v-a.v).slice(0,5);
+  document.getElementById("topDeals").innerHTML=list.map(d=>`<tr><td><div class="who">${av(d.o,30)}<div>${d.c}<small>${d.t}</small></div></div></td><td>${tag(stageOf(d.s))}</td><td>${people[d.o][0]}</td><td class="num"><b>${fmt(d.v)}</b></td></tr>`).join("")||`<tr><td colspan="4" style="color:var(--muted)">No matching deals</td></tr>`;
+}
+function renderActivity(){
+  const a=[["📞","#e3f1ef","Call with <b>Summit Health</b> — pricing approved","9:42 AM · Emily Moore"],["✉️","#ebe8fa","Proposal sent to <b>GreenLeaf Markets</b>","9:10 AM · Jason Reed"],["✅","#fbeedd","<b>Riverside Auto</b> signed the contract","8:55 AM · Aisha Khan"],["📅","#fbe4ea","Demo booked with <b>Evergreen Dental</b>","8:20 AM · Aisha Khan"]];
+  document.getElementById("activity").innerHTML=a.map(x=>`<div class="act"><div class="dot" style="background:${x[1]}">${x[0]}</div><div><p>${x[2]}</p><small>${x[3]}</small></div></div>`).join("");
+}
+function renderBoard(q=""){
+  const b=document.getElementById("board");
+  b.innerHTML=stages.map(s=>{
+    const ds=deals.filter(d=>d.s===s.id&&(d.c+d.t).toLowerCase().includes(q));
+    return `<div class="col" data-s="${s.id}"><div class="col-head">${s.name} <small>${ds.length} · ${fmt(ds.reduce((a,d)=>a+d.v,0))}</small></div>`+
+      ds.map(d=>`<div class="deal" draggable="true" data-i="${deals.indexOf(d)}"><div class="t">${d.t}</div><div class="c">${d.c}</div><div class="f"><span class="amt">${fmt(d.v)}</span>${av(d.o)}</div></div>`).join("")+`</div>`;}).join("");
+  b.querySelectorAll(".deal").forEach(el=>{
+    el.addEventListener("dragstart",e=>{el.classList.add("dragging");e.dataTransfer.setData("text",el.dataset.i)});
+    el.addEventListener("dragend",()=>el.classList.remove("dragging"));});
+  b.querySelectorAll(".col").forEach(col=>{
+    col.addEventListener("dragover",e=>{e.preventDefault();col.classList.add("drag")});
+    col.addEventListener("dragleave",()=>col.classList.remove("drag"));
+    col.addEventListener("drop",e=>{e.preventDefault();deals[+e.dataTransfer.getData("text")].s=col.dataset.s;renderAll();});});
+}
+function renderContacts(q=""){
+  const rows=deals.filter(d=>(d.c+people[d.o][0]).toLowerCase().includes(q)).map((d,i)=>{
+    const names=["Olivia Grant","Marcus Hill","Sofia Rivera","Noah Bennett","Grace Park","Liam Carter","Ava Brooks","Ethan Ward","Mia Foster","Lucas Gray","Chloe Adams","Henry Cole"];
+    return `<tr><td><div class="who"><div class="mini-av" style="background:${stageOf(d.s).tag[0]};width:30px;height:30px">${names[deals.indexOf(d)].split(" ").map(w=>w[0]).join("")}</div><div>${names[deals.indexOf(d)]}<small>${names[deals.indexOf(d)].toLowerCase().replace(" ",".")}@${d.c.toLowerCase().replace(/[^a-z]/g,"").slice(0,12)}.com</small></div></div></td><td>${d.c}</td><td>${tag(stageOf(d.s))}</td><td>${(i%5)+1} days ago</td><td class="num"><b>${fmt(Math.round(d.v*1.6))}</b></td></tr>`;});
+  document.getElementById("contacts").innerHTML=rows.join("");
+}
+function renderAll(){const q=document.getElementById("q").value.toLowerCase();renderKpis();renderTop(q);renderBoard(q);renderContacts(q);document.getElementById("dealCount").textContent=deals.length;}
+const titles={dashboard:["Good morning, Emily","Here's how your pipeline is performing this quarter."],pipeline:["Pipeline","Drag deals between stages to update them."],contacts:["Contacts","Everyone you're working with, in one place."]};
+document.querySelectorAll(".nav a[data-view]").forEach(a=>a.addEventListener("click",()=>{
+  document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));document.getElementById("v-"+a.dataset.view).classList.add("on");
+  [title.textContent,subtitle.textContent]=titles[a.dataset.view];}));
+document.getElementById("range").addEventListener("click",e=>{if(!e.target.dataset.r)return;document.querySelectorAll("#range button").forEach(b=>b.classList.remove("on"));e.target.classList.add("on");renderChart(+e.target.dataset.r);});
+document.getElementById("q").addEventListener("input",renderAll);
+document.getElementById("addDeal").addEventListener("click",()=>{deals.unshift({t:"New opportunity",c:"Untitled Company",v:5000,s:"lead",o:"EM"});renderAll();document.querySelector('[data-view="pipeline"]').click();});
+renderAll();renderChart(12);renderFunnel();renderActivity();
+</script>
+</body>
+</html>
