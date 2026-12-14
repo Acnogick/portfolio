@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leafline Tea Co. · Online store demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1f2a24;--muted:#6b7067;--line:#e6dfd0;--green:#2f5d46;--green2:#244a37;--terra:#c8693f;--max:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.4px;line-height:1.1}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 8px 20px -10px rgba(47,93,70,.6)}
+.btn.primary:hover{background:var(--green2)}
+.btn.line{border:1.5px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* header */
+.top-strip{background:var(--green);color:#e8efe9;font-size:13px;text-align:center;padding:8px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:600;font-size:21px}
+.logo svg{width:28px;height:28px}
+.nav-links{display:flex;gap:22px;font-weight:500;font-size:14px}
+.nav-links a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s;padding-bottom:2px}
+.nav-links a:hover{background-size:100% 1.5px}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .15s}
+.icon-btn:hover{background:#ece4d4}
+.icon-btn svg{width:21px;height:21px}
+.count{position:absolute;top:3px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--terra);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.count.show{transform:scale(1)}
+.count.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.demo-tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:99px;white-space:nowrap}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:64px 0 72px}
+.hero .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+.hero h1{font-size:62px;margin-bottom:20px}
+.hero p{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-facts{display:flex;gap:34px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-facts b{display:block;font-family:Fraunces,serif;font-size:26px}
+.hero-facts span{color:var(--muted);font-size:13px}
+.hero-art{position:relative;height:480px;border-radius:28px;background:radial-gradient(120% 90% at 70% 20%,#e9dcc2 0,#d9c7a3 55%,#c9b28a 100%);overflow:hidden}
+.hero-art .shelf{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#b89a6c,#a3865a);box-shadow:inset 0 6px 0 rgba(255,255,255,.18)}
+.hero-art .group{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:18px}
+.hero-art .leaf{position:absolute;width:90px;opacity:.55}
+[data-enter]{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+[data-enter].in{opacity:1;transform:none}
+/* tin product visual */
+.tin{position:relative;width:var(--w,120px);height:var(--h,160px);border-radius:12px 12px 10px 10px;background:linear-gradient(90deg,rgba(255,255,255,.0) 0,rgba(255,255,255,.28) 18%,rgba(255,255,255,0) 34%,rgba(0,0,0,.0) 70%,rgba(0,0,0,.18) 100%),var(--c);box-shadow:0 18px 30px -16px rgba(40,30,10,.55);flex:none}
+.tin::before{content:"";position:absolute;left:-4px;right:-4px;top:-2px;height:22%;border-radius:10px 10px 4px 4px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.35) 20%,rgba(255,255,255,.05) 40%,rgba(0,0,0,.18)),var(--lid,var(--c));filter:brightness(.88);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.tin .label{position:absolute;left:10%;right:10%;top:34%;bottom:12%;background:var(--paper,#f8f2e4);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;gap:2px}
+.tin .label i{font-style:normal;font-size:calc(var(--w,120px)*.065);letter-spacing:.14em;text-transform:uppercase;color:#7a6f5b}
+.tin .label b{font-family:Fraunces,serif;font-size:calc(var(--w,120px)*.13);line-height:1.05;color:#1f2a24}
+.tin .label s{text-decoration:none;width:40%;height:2px;background:var(--c);margin:3px 0;border-radius:2px}
+.tin.pouch{border-radius:8px 8px 14px 14px}
+.tin.pouch::before{height:12%;left:0;right:0;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 6px),var(--c);filter:brightness(.8)}
+.tin.pouch .label{top:24%}
+/* shop */
+.shop{padding:40px 0 90px}
+.shop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.shop-head h2{font-size:42px}
+.shop-head p{color:var(--muted)}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);font-weight:500;font-size:14px;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tool-right{margin-left:auto;display:flex;gap:10px}
+.searchbox{position:relative}
+.searchbox input{width:220px;padding:10px 14px 10px 38px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);outline:none;transition:border-color .15s}
+.searchbox input:focus{border-color:var(--green)}
+.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;color:var(--muted)}
+select{padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.card:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(40,30,10,.45)}
+.card .vis{height:230px;display:grid;place-items:end center;padding-bottom:26px;position:relative;overflow:hidden}
+.card .vis .tin{transition:transform .35s}
+.card:hover .vis .tin{transform:scale(1.03)}
+.card .vis::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:rgba(0,0,0,.05)}
+.tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--card);padding:5px 10px;border-radius:99px;z-index:1}
+.tag.terra{background:var(--terra);color:#fff}
+.card .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .info small{color:var(--muted);font-size:13px}
+.card h3{font-size:20px}
+.card .notes{color:var(--muted);font-size:13.5px;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-weight:600;font-size:17px}
+.price small{color:var(--muted);font-weight:400;font-size:13px}
+.add{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;transition:transform .15s,background .15s}
+.add:hover{transform:scale(1.08);background:var(--green2)}
+.add:active{transform:scale(.94)}
+.add svg{width:18px}
+.stars{color:#d29b2c;font-size:13px;letter-spacing:1px}
+.no-results{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+/* promise band */
+.band{background:var(--green);color:#e9f0eb;padding:70px 0}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.band h3{color:#fff;font-size:24px;margin:14px 0 8px}
+.band p{color:#c5d4ca}
+.band svg{width:34px;height:34px;color:#f0c79b}
+footer{padding:40px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(20,24,20,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:45;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:24px}
+.ship{padding:14px 22px;border-bottom:1px solid var(--line);font-size:13.5px}
+.bar{height:6px;background:#ece4d4;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar div{height:100%;background:var(--green);border-radius:99px;transition:width .4s}
+.items{flex:1;overflow-y:auto;padding:8px 22px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .mini{height:72px;display:grid;place-items:center;background:#f1eadb;border-radius:12px}
+.item b{display:block;font-size:15px}
+.item small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;margin-top:6px}
+.qty button{width:30px;height:30px;font-size:16px;border-radius:50%;transition:background .15s}
+.qty button:hover{background:#ece4d4}
+.qty span{min-width:22px;text-align:center;font-weight:600;font-size:14px}
+.rm{color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px;margin-top:6px;display:block}
+.rm:hover{color:var(--terra)}
+.empty-cart{text-align:center;color:var(--muted);padding:60px 0}
+.drawer-foot{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.promo{display:flex;gap:8px;margin-bottom:14px}
+.promo input{flex:1;min-width:0;padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);outline:none;text-transform:uppercase}
+.promo button{padding:10px 16px;border-radius:99px;border:1.5px solid var(--ink);font-weight:600;font-size:14px}
+.sum{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:var(--muted)}
+.sum.total{color:var(--ink);font-weight:700;font-size:18px;margin:10px 0 16px}
+.drawer-foot .btn{width:100%}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal .box{z-index:41;background:var(--card);border-radius:24px;width:min(860px,100%);max-height:calc(100vh - 36px);overflow-y:auto;position:relative;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:#f1eadb;display:grid;place-items:center;font-size:20px;z-index:2;transition:background .15s}
+.close:hover{background:#e6dcc8}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd .vis{display:grid;place-items:center;min-height:420px;border-radius:24px 0 0 24px}
+.pd .body{padding:36px 32px}
+.pd h2{font-size:36px;margin:6px 0 8px}
+.pd .desc{color:var(--muted);margin:12px 0 18px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;font-size:13.5px}
+.specs div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.specs span{display:block;color:var(--muted);font-size:12px}
+.opts{display:flex;gap:8px;margin:8px 0 20px}
+.opt{padding:9px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:500;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt.on{border-color:var(--green);background:#e6efe9}
+.buy-row{display:flex;gap:12px;align-items:center}
+.buy-row .qty{margin:0}
+.buy-row .btn{flex:1}
+/* checkout */
+.co{padding:34px 32px;width:100%}
+.co h2{font-size:30px;margin-bottom:6px}
+.steps{display:flex;gap:8px;margin:14px 0 24px}
+.steps div{flex:1;height:4px;border-radius:99px;background:#ece4d4;transition:background .3s}
+.steps div.on{background:var(--green)}
+.co-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
+.f input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);outline:none;transition:border-color .15s}
+.f input:focus{border-color:var(--green)}
+.f input.err{border-color:var(--terra)}
+.f .msg{color:var(--terra);font-size:12px;min-height:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radio{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.radio.on{border-color:var(--green);background:#eef4f0}
+.radio b{display:block}.radio small{color:var(--muted)}
+.radio em{margin-left:auto;font-style:normal;font-weight:600}
+.summary{background:var(--bg);border-radius:18px;padding:18px}
+.summary .line{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
+.summary .line.t{font-weight:700;font-size:17px;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.co-actions{display:flex;gap:10px;margin-top:8px}
+.done{text-align:center;padding:56px 32px}
+.done .tick{width:74px;height:74px;border-radius:50%;background:#e6efe9;color:var(--green);display:grid;place-items:center;margin:0 auto 18px;font-size:36px}
+.done h2{font-size:34px;margin-bottom:8px}
+.done p{color:var(--muted);margin-bottom:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:50px}}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .nav-links,.demo-tag{display:none}
+  .hero{grid-template-columns:1fr;padding:34px 0 50px;gap:30px}
+  .hero h1{font-size:40px}.hero p{font-size:16px}
+  .hero-art{height:320px}
+  .hero-art .group{transform:translateX(-50%) scale(.72);transform-origin:bottom center}
+  .hero-facts{gap:22px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .card .vis{height:180px}
+  .card .vis .tin{transform:scale(.8);transform-origin:bottom center}
+  .card:hover .vis .tin{transform:scale(.82)}
+  .card h3{font-size:17px}.card .notes{display:none}
+  .card .info{padding:12px 14px 14px}
+  .tool-right{margin-left:0;width:100%}
+  .searchbox{flex:1}.searchbox input{width:100%}
+  .chips{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px}
+  .chip{white-space:nowrap}
+  .band .wrap{grid-template-columns:1fr;gap:26px}
+  .pd{grid-template-columns:1fr}.pd .vis{min-height:260px;border-radius:24px 24px 0 0}.pd .body{padding:24px 20px}
+  .pd h2{font-size:28px}
+  .co{padding:26px 20px}.co-grid{grid-template-columns:1fr}
+  .shop-head h2{font-size:32px}
+}
+@media (max-width:420px){.hero-facts b{font-size:21px}.btn{padding:12px 18px}}
+</style>
+</head>
+<body>
+<div class="top-strip">Free delivery on orders over $45 · Demo store, no real payments</div>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M6 26C6 13 15 5 27 5c0 12-8 21-21 21Z" fill="#2f5d46"/><path d="M6 26 20 12" stroke="#f6f1e7" stroke-width="2" stroke-linecap="round"/></svg>Leafline</div>
+    <nav class="nav-links"><a href="#shop" data-cat-link="All">Shop</a><a href="#shop" data-cat-link="Green">Green</a><a href="#shop" data-cat-link="Black">Black</a><a href="#shop" data-cat-link="Gifts">Gift sets</a><a href="#promise">Our sourcing</a></nav>
+    <div class="nav-right">
+      <span class="demo-tag">Demo project</span>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="count" id="count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div data-enter>
+      <div class="eyebrow">Single-estate loose leaf</div>
+      <h1>Tea packed the week it reaches us.</h1>
+      <p>Fourteen teas from small gardens in Japan, Taiwan, India and Kenya. Sealed in tins, shipped in two days, enough for 25 cups a tin.</p>
+      <div class="hero-actions"><a class="btn primary" href="#shop">Shop all teas</a><button class="btn line" data-open-product="sencha">Best seller: Uji Sencha</button></div>
+      <div class="hero-facts"><div><b>14</b><span>teas in stock</span></div><div><b>2 days</b><span>to your door</span></div><div><b>4.9</b><span>average rating</span></div></div>
+    </div>
+    <div class="hero-art" data-enter id="heroArt">
+      <svg class="leaf" style="top:40px;left:46px;transform:rotate(-25deg)" viewBox="0 0 40 40"><path d="M4 36C4 18 16 4 36 4c0 18-12 32-32 32Z" fill="#7e9a6a"/></svg>
+      <svg class="leaf" style="top:80px;right:40px;width:60px;transform:rotate(40deg)" viewBox="0 0 40 40"><path d="M4 36C4 18 16 4 36 4c0 18-12 32-32 32Z" fill="#5f7d52"/></svg>
+      <div class="shelf"></div>
+      <div class="group" id="heroTins"></div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-head"><div><h2>The tea shelf</h2><p id="resultCount"></p></div></div>
+      <div class="toolbar">
+        <div class="chips" id="chips"></div>
+        <div class="tool-right">
+          <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input id="search" placeholder="Search teas or flavours" autocomplete="off"></div>
+          <select id="sort" aria-label="Sort"><option value="pop">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="promise">
+    <div class="wrap">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-3-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-3 8-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Bought from the garden</h3><p>We buy directly from nine family gardens and name each one on the tin.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M5 9h14"/></svg><h3>Sealed against light</h3><p>Every tea is packed in a lined tin within a week of arriving, so it stays fresh for a year.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><h3>Two-day delivery</h3><p>Orders before 2 pm ship the same day. Free over $45, otherwise $4.90.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© Leafline Tea Co. · Concept store with sample products</span><span>Demo project · no real orders or payments</span></div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer-head"><h3>Your cart</h3><button class="close" style="position:static" data-close-cart aria-label="Close">×</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="promo"><input id="promo" placeholder="Promo code (try TEA10)"><button id="applyPromo">Apply</button></div>
+    <div class="sum"><span>Subtotal</span><span id="sSub"></span></div>
+    <div class="sum" id="sDiscRow" style="display:none"><span>Discount (TEA10)</span><span id="sDisc"></span></div>
+    <div class="sum"><span>Delivery</span><span id="sShip"></span></div>
+    <div class="sum total"><span>Total</span><span id="sTotal"></span></div>
+    <button class="btn primary" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+<div class="modal" id="modal"><div class="overlay open" data-close-modal></div><div class="box" id="box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const P=[
+ {id:'sencha',n:'Uji Sencha',cat:'Green',o:'Kyoto, Japan',p:14,r:4.9,rv:212,pop:98,c:'#5f8a4f',tag:'Best seller',type:'tin',notes:'Grassy, sweet, a little umami',brew:'70°C · 1 min',caf:'Medium',d:'Steamed first-flush leaves from a fourth-generation garden near Uji. Bright green in the cup with a soft, sweet finish.'},
+ {id:'genmai',n:'Genmaicha',cat:'Green',o:'Shizuoka, Japan',p:11,r:4.7,rv:98,pop:80,c:'#b48a4a',type:'pouch',notes:'Toasted rice, nutty, mellow',brew:'80°C · 1 min',caf:'Low',d:'Bancha green tea blended with roasted brown rice. Warm and toasty, an easy everyday cup.'},
+ {id:'gyokuro',n:'Gyokuro Asahi',cat:'Green',o:'Yame, Japan',p:24,r:4.9,rv:64,pop:70,c:'#2f6b45',tag:'Rare',type:'tin',notes:'Deep umami, seaweed, sweet',brew:'55°C · 2 min',caf:'High',d:'Shaded for three weeks before picking, which gives this tea its rich, brothy sweetness.'},
+ {id:'assam',n:'Assam Halmari',cat:'Black',o:'Assam, India',p:12,r:4.8,rv:156,pop:92,c:'#8c3b2a',type:'tin',notes:'Malty, honey, strong',brew:'95°C · 4 min',caf:'High',d:'A golden-tipped breakfast tea that stands up to milk. Malty and round, never bitter.'},
+ {id:'darj',n:'Darjeeling First Flush',cat:'Black',o:'Darjeeling, India',p:19,r:4.8,rv:88,pop:76,c:'#c27b3d',type:'tin',notes:'Muscatel, floral, light',brew:'90°C · 3 min',caf:'Medium',d:'Picked in early spring in the Himalayan foothills. Light, floral and bright with a muscatel note.'},
+ {id:'kenya',n:'Kenya Milima',cat:'Black',o:'Nandi Hills, Kenya',p:10,r:4.6,rv:73,pop:60,c:'#6b2f2a',type:'pouch',notes:'Bold, brisk, blackcurrant',brew:'95°C · 3 min',caf:'High',d:'A bold, brisk black tea with a fruity edge, grown at 2,000 m on a cooperative estate.'},
+ {id:'ali',n:'Alishan Oolong',cat:'Oolong',o:'Alishan, Taiwan',p:21,r:4.9,rv:119,pop:85,c:'#3d7b72',tag:'New harvest',type:'tin',notes:'Creamy, orchid, buttery',brew:'90°C · 2 min',caf:'Medium',d:'High-mountain oolong rolled into tight pearls. Creamy and floral, good for five infusions.'},
+ {id:'tgy',n:'Tie Guan Yin',cat:'Oolong',o:'Anxi, China',p:16,r:4.7,rv:57,pop:58,c:'#4f8a6e',type:'pouch',notes:'Floral, fresh, lilac',brew:'90°C · 1 min',caf:'Medium',d:'The classic Iron Goddess oolong: lightly oxidised, fragrant and smooth.'},
+ {id:'roast',n:'Charcoal Oolong',cat:'Oolong',o:'Nantou, Taiwan',p:18,r:4.8,rv:41,pop:52,c:'#4b3b33',type:'tin',notes:'Roasted, caramel, stone fruit',brew:'95°C · 2 min',caf:'Medium',d:'Slow-roasted over charcoal for a deep caramel cup with a ripe-peach finish.'},
+ {id:'camo',n:'Chamomile Flowers',cat:'Herbal',o:'Faiyum, Egypt',p:9,r:4.7,rv:102,pop:74,c:'#d8a940',type:'pouch',notes:'Honey, apple, calming',brew:'100°C · 5 min',caf:'None',d:'Whole chamomile heads, sweet and apple-like. A caffeine-free evening cup.'},
+ {id:'mint',n:'Moroccan Mint',cat:'Herbal',o:'Blend',p:9,r:4.6,rv:66,pop:63,c:'#3f8f78',type:'pouch',notes:'Spearmint, cool, sweet',brew:'90°C · 3 min',caf:'Low',d:'Gunpowder green tea with spearmint leaves, as served in Marrakech.'},
+ {id:'rooi',n:'Red Rooibos',cat:'Herbal',o:'Cederberg, South Africa',p:10,r:4.5,rv:49,pop:50,c:'#a34a2e',type:'tin',notes:'Vanilla, honey, woody',brew:'100°C · 5 min',caf:'None',d:'Naturally sweet rooibos from the Cederberg mountains. Lovely with a splash of milk.'},
+ {id:'giftj',n:'Japan Gift Set',cat:'Gifts',o:'3 tins',p:42,r:5.0,rv:37,pop:66,c:'#2f5d46',tag:'Gift',type:'tin',notes:'Sencha, Genmaicha, Gyokuro',brew:'Card with brewing guide',caf:'Mixed',d:'Three of our Japanese greens in a wrapped box with a handwritten note and a brewing card.'},
+ {id:'gifts',n:'Morning Ritual Set',cat:'Gifts',o:'3 tins',p:36,r:4.9,rv:29,pop:55,c:'#8c3b2a',type:'tin',notes:'Assam, Darjeeling, Kenya',brew:'Card with brewing guide',caf:'High',d:'Three black teas for strong mornings, boxed with a tea measure spoon.'}
+];
+const W={50:1,100:1.85,250:4.2};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toFixed(2);
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('leaf_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('leaf_'+k,JSON.stringify(v))}catch{}}};
+let cart=ls.get('cart',[]),promoOn=ls.get('promo',false),cat='All',q='',sort='pop';
+function tin(p,w=120,h=160){const ini=p.n.split(' ');return`<div class="tin ${p.type==='pouch'?'pouch':''}" style="--c:${p.c};--w:${w}px;--h:${h}px"><div class="label"><i>${p.cat==='Gifts'?'Gift set':p.cat}</i><b>${ini[0]}${ini[1]?'<br>'+ini.slice(1).join(' '):''}</b><s></s><i>${p.o.split(',')[0]}</i></div></div>`}
+function bgFor(p){return`linear-gradient(160deg,${p.c}22,${p.c}3d)`}
+// hero tins
+$('#heroTins').innerHTML=[P[3],P[0],P[6]].map((p,i)=>tin(p,[130,160,130][i],[170,215,175][i])).join('');
+// chips
+const cats=['All','Green','Black','Oolong','Herbal','Gifts'];
+function renderChips(){$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c==='Gifts'?'Gift sets':c}</button>`).join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;renderChips();renderGrid()}});
+$$('[data-cat-link]').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.catLink;renderChips();renderGrid()}));
+$('#search').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderGrid()});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;renderGrid()});
+function renderGrid(){
+  let list=P.filter(p=>(cat==='All'||p.cat===cat)&&(!q||(p.n+' '+p.notes+' '+p.o+' '+p.cat).toLowerCase().includes(q)));
+  list.sort((a,b)=>sort==='low'?a.p-b.p:sort==='high'?b.p-a.p:sort==='rating'?b.r-a.r:b.pop-a.pop);
+  $('#resultCount').textContent=`${list.length} ${list.length===1?'tea':'teas'}${cat!=='All'?' in '+(cat==='Gifts'?'gift sets':cat.toLowerCase()):''}`;
+  $('#grid').innerHTML=list.length?list.map(p=>`<article class="card" data-open-product="${p.id}">
+    <div class="vis" style="background:${bgFor(p)}">${p.tag?`<span class="tag ${p.tag==='Best seller'?'terra':''}">${p.tag}</span>`:''}${tin(p)}</div>
+    <div class="info"><small>${p.o}</small><h3>${p.n}</h3><div class="notes">${p.notes}</div><div class="stars">★★★★★ <span style="color:var(--muted);letter-spacing:0">${p.r} (${p.rv})</span></div>
+    <div class="row"><span class="price">${money(p.p)} <small>/ 50 g</small></span><button class="add" data-quick="${p.id}" aria-label="Add ${p.n} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`).join(''):`<div class="no-results">No teas match “${q}”. Try “floral” or “malty”.</div>`;
+}
+document.addEventListener('click',e=>{
+  const qa=e.target.closest('[data-quick]');if(qa){e.stopPropagation();addToCart(qa.dataset.quick,50,1);return}
+  const op=e.target.closest('[data-open-product]');if(op)openProduct(op.dataset.openProduct);
+});
+// cart
+function lineKey(id,w){return id+'_'+w}
+function addToCart(id,w,qty){const k=lineKey(id,w),it=cart.find(x=>x.k===k);it?it.q+=qty:cart.push({k,id,w,q:qty});saveCart();const p=P.find(x=>x.id===id);toast(`Added ${p.n} (${w} g) to your cart`);const c=$('#count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+function saveCart(){ls.set('cart',cart);ls.set('promo',promoOn);renderCart()}
+function totals(){const sub=cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).p*W[i.w]*i.q,0);const disc=promoOn?sub*.1:0;const ship=sub>=45||sub===0?0:4.9;return{sub,disc,ship,total:sub-disc+ship}}
+function renderCart(){
+  const n=cart.reduce((a,i)=>a+i.q,0),c=$('#count');c.textContent=n;c.classList.toggle('show',n>0);
+  const t=totals(),left=Math.max(0,45-t.sub);
+  $('#ship').innerHTML=t.sub===0?'Free delivery on orders over $45':left>0?`Add <b>${money(left)}</b> more for free delivery<div class="bar"><div style="width:${t.sub/45*100}%"></div></div>`:`You've got <b>free delivery</b><div class="bar"><div style="width:100%"></div></div>`;
+  $('#items').innerHTML=cart.length?cart.map(i=>{const p=P.find(x=>x.id===i.id);return`<div class="item"><div class="mini" style="background:${bgFor(p)}">${tin(p,44,58)}</div><div><b>${p.n}</b><small>${i.w} g · ${money(p.p*W[i.w])}</small><div class="qty"><button data-dec="${i.k}" aria-label="Less">−</button><span>${i.q}</span><button data-inc="${i.k}" aria-label="More">+</button></div></div><div style="text-align:right"><b>${money(p.p*W[i.w]*i.q)}</b><button class="rm" data-rm="${i.k}">Remove</button></div></div>`}).join(''):'<div class="empty-cart">Your cart is empty.<br><br><button class="btn line" data-close-cart>Browse teas</button></div>';
+  $('#drawerFoot').style.display=cart.length?'':'none';
+  $('#sSub').textContent=money(t.sub);$('#sDiscRow').style.display=promoOn?'':'none';$('#sDisc').textContent='−'+money(t.disc);$('#sShip').textContent=t.ship?money(t.ship):'Free';$('#sTotal').textContent=money(t.total);
+  $('#promo').value=promoOn?'TEA10':'';
+}
+$('#items').addEventListener('click',e=>{const d=e.target.closest('[data-dec]'),i=e.target.closest('[data-inc]'),r=e.target.closest('[data-rm]');
+  if(d){const it=cart.find(x=>x.k===d.dataset.dec);it.q--;if(it.q<1)cart=cart.filter(x=>x!==it);saveCart()}
+  if(i){cart.find(x=>x.k===i.dataset.inc).q++;saveCart()}
+  if(r){cart=cart.filter(x=>x.k!==r.dataset.rm);saveCart()}});
+$('#applyPromo').addEventListener('click',()=>{if($('#promo').value.trim().toUpperCase()==='TEA10'){promoOn=true;saveCart();toast('TEA10 applied: 10% off')}else{toast('That code is not valid. Try TEA10')}});
+function openCart(){$('#drawer').classList.add('open');$('#overlay').classList.add('open')}
+function closeCart(){$('#drawer').classList.remove('open');$('#overlay').classList.remove('open')}
+$('#cartBtn').addEventListener('click',openCart);$('#overlay').addEventListener('click',closeCart);
+document.addEventListener('click',e=>{if(e.target.closest('[data-close-cart]'))closeCart()});
+// product modal
+function openProduct(id){
+  const p=P.find(x=>x.id===id);let w=50,qty=1;
+  const draw=()=>{$('#box').innerHTML=`<button class="close" data-close-modal aria-label="Close">×</button><div class="pd"><div class="vis" style="background:${bgFor(p)}">${tin(p,190,250)}</div><div class="body">
+  <small style="color:var(--muted)">${p.cat==='Gifts'?'Gift set':p.cat+' tea'} · ${p.o}</small><h2>${p.n}</h2><div class="stars">★★★★★ <span style="color:var(--muted);letter-spacing:0">${p.r} from ${p.rv} reviews</span></div>
+  <p class="desc">${p.d}</p><div class="specs"><div><span>Tasting notes</span>${p.notes}</div><div><span>Brewing</span>${p.brew}</div><div><span>Caffeine</span>${p.caf}</div><div><span>Origin</span>${p.o}</div></div>
+  ${p.cat==='Gifts'?'':`<b style="font-size:14px">Size</b><div class="opts">${[50,100,250].map(x=>`<button class="opt ${x===w?'on':''}" data-w="${x}">${x} g · ${money(p.p*W[x])}</button>`).join('')}</div>`}
+  <div class="buy-row"><div class="qty"><button data-q="-1">−</button><span>${qty}</span><button data-q="1">+</button></div><button class="btn primary" id="addBtn">Add to cart · ${money(p.p*W[w]*qty)}</button></div></div></div>`;
+  $$('#box [data-w]').forEach(b=>b.onclick=()=>{w=+b.dataset.w;draw()});$$('#box [data-q]').forEach(b=>b.onclick=()=>{qty=Math.max(1,qty+ +b.dataset.q);draw()});
+  $('#addBtn').onclick=()=>{addToCart(p.id,w,qty);closeModal();openCart()}};
+  draw();$('#modal').classList.add('open');
+}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target.closest('[data-close-modal]'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCart()}});
+// checkout
+let step=1,form={name:'',email:'',street:'',city:'',zip:'',ship:'std',card:'',exp:'',cvc:''};
+$('#checkoutBtn').addEventListener('click',()=>{closeCart();step=1;drawCo();$('#modal').classList.add('open')});
+function drawCo(){
+  const t=totals(),shipCost=form.ship==='exp'?9.9:t.ship,total=t.sub-t.disc+shipCost;
+  const sum=`<div class="summary"><b>Order summary</b>${cart.map(i=>{const p=P.find(x=>x.id===i.id);return`<div class="line"><span>${i.q} × ${p.n} ${i.w} g</span><span>${money(p.p*W[i.w]*i.q)}</span></div>`}).join('')}${t.disc?`<div class="line"><span>TEA10</span><span>−${money(t.disc)}</span></div>`:''}<div class="line"><span>Delivery</span><span>${shipCost?money(shipCost):'Free'}</span></div><div class="line t"><span>Total</span><span>${money(total)}</span></div></div>`;
+  const f=(id,label,ph,type='text',extra='')=>`<div class="f"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${ph}" value="${form[id]||''}" ${extra}><div class="msg" data-msg="${id}"></div></div>`;
+  let body='';
+  if(step===1)body=`${f('name','Full name','Jane Cooper')}${f('email','Email','jane@email.example','email')}<div class="co-actions"><button class="btn primary" data-next>Continue to delivery</button></div>`;
+  if(step===2)body=`${f('street','Street and house','Maple Avenue 12')}<div class="two">${f('city','City','Austin')}${f('zip','Postcode','73301')}</div>
+   <div class="radio ${form.ship==='std'?'on':''}" data-ship="std"><div><b>Standard · 2 days</b><small>Free over $45</small></div><em>${t.ship?money(t.ship):'Free'}</em></div>
+   <div class="radio ${form.ship==='exp'?'on':''}" data-ship="exp"><div><b>Express · next day</b><small>Order before 2 pm</small></div><em>$9.90</em></div>
+   <div class="co-actions"><button class="btn line" data-back>Back</button><button class="btn primary" data-next>Continue to payment</button></div>`;
+  if(step===3)body=`<p style="color:var(--muted);font-size:13.5px;margin-bottom:12px">Demo payment: use 4242 4242 4242 4242, any future date and any 3 digits. Nothing is charged.</p>${f('card','Card number','4242 4242 4242 4242','text','inputmode="numeric" maxlength="19"')}<div class="two">${f('exp','Expiry','MM/YY','text','maxlength="5"')}${f('cvc','CVC','123','text','inputmode="numeric" maxlength="3"')}</div>
+   <div class="co-actions"><button class="btn line" data-back>Back</button><button class="btn primary" data-next>Pay ${money(total)}</button></div>`;
+  $('#box').innerHTML=`<button class="close" data-close-modal aria-label="Close">×</button><div class="co"><h2>Checkout</h2><small style="color:var(--muted)">Step ${step} of 3 · ${['Contact','Delivery','Payment'][step-1]}</small><div class="steps">${[1,2,3].map(s=>`<div class="${s<=step?'on':''}"></div>`).join('')}</div><div class="co-grid"><div>${body}</div>${sum}</div></div>`;
+  $$('#box input').forEach(i=>i.addEventListener('input',()=>{let v=i.value;if(i.id==='card'){v=v.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();i.value=v}if(i.id==='exp'){v=v.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);i.value=v}form[i.id]=i.value;i.classList.remove('err');$(`[data-msg="${i.id}"]`).textContent=''}));
+  $$('#box [data-ship]').forEach(r=>r.onclick=()=>{form.ship=r.dataset.ship;drawCo()});
+  $('#box [data-back]')&&($('#box [data-back]').onclick=()=>{step--;drawCo()});
+  $('#box [data-next]').onclick=()=>{if(validate()){if(step<3){step++;drawCo()}else finish(total)}};
+}
+function validate(){
+  const rules={1:{name:v=>v.trim().length>1||'Enter your name',email:v=>/^\S+@\S+\.\S+$/.test(v)||'Enter a valid email'},2:{street:v=>v.trim().length>3||'Enter your street',city:v=>v.trim().length>1||'Enter your city',zip:v=>/^\w{3,10}$/.test(v.trim())||'Enter a postcode'},3:{card:v=>v.replace(/\s/g,'')==='4242424242424242'||'Use the demo card 4242 4242 4242 4242',exp:v=>{const m=v.match(/^(\d\d)\/(\d\d)$/);return(m&&+m[1]>=1&&+m[1]<=12)||'Use MM/YY'},cvc:v=>/^\d{3}$/.test(v)||'3 digits'}}[step];
+  let ok=true;for(const k in rules){const r=rules[k](form[k]||'');if(r!==true){ok=false;$('#'+k).classList.add('err');$(`[data-msg="${k}"]`).textContent=r}}return ok;
+}
+function finish(total){
+  const num='LL-'+Math.floor(10000+Math.random()*89999);
+  $('#box').innerHTML=`<button class="close" data-close-modal aria-label="Close">×</button><div class="done"><div class="tick">✓</div><h2>Thank you, ${form.name.split(' ')[0]}!</h2><p>Order <b>${num}</b> for ${money(total)} is confirmed.<br>A demo receipt would go to ${form.email}. Your tea ships ${form.ship==='exp'?'tomorrow':'within 2 days'}.</p><button class="btn primary" data-close-modal>Back to the shop</button></div>`;
+  cart=[];promoOn=false;saveCart();
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+// entrance
+requestAnimationFrame(()=>$$('[data-enter]').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),120+i*160)));
+renderChips();renderGrid();renderCart();
+</script>
+</body>
+</html>
